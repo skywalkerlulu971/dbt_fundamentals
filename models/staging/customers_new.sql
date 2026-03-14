@@ -2,10 +2,10 @@ with customers as (
 
     select
         id as customer_id,
-        first_name,
-        last_name
+        SPLIT(name, ' ')[OFFSET(0)] AS first_name,
+        SPLIT(name, ' ')[OFFSET(1)] AS last_name
 
-    from raw.jaffle_shop.customers
+    from test-proj-489516.jaffle_shop.customers
 
 ),
 
@@ -13,11 +13,12 @@ orders as (
 
     select
         id as order_id,
-        user_id as customer_id,
-        order_date,
-        status
+        customer as customer_id,
+        ordered_at 
+        --,
+       -- status
 
-    from raw.jaffle_shop.orders
+    from test-proj-489516.jaffle_shop.orders
 
 ),
 
@@ -26,8 +27,8 @@ customer_orders as (
     select
         customer_id,
 
-        min(order_date) as first_order_date,
-        max(order_date) as most_recent_order_date,
+        min(ordered_at) as first_order_date,
+        max(ordered_at) as most_recent_order_date,
         count(order_id) as number_of_orders
 
     from orders
