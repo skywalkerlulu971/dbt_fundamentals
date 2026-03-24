@@ -1,0 +1,10 @@
+sources:
+  - name: jaffle_shop
+    database: test-proj-489516
+    schema: jaffle_shop
+    tables:
+      - name: customers
+      - name: orders
+      - name: stores 
+      - name: products
+      - name: payments
