@@ -5,4 +5,4 @@
         --,
        -- status
 
-    from test-proj-489516.jaffle_shop.orders
+    from {{ref('jaffle_shop', 'orders')}}
