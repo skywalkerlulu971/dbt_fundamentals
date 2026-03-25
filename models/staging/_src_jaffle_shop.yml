@@ -1,10 +1,15 @@
 sources:
   - name: jaffle_shop
-    database: test-proj-489516
-    schema: jaffle_shop
     tables:
       - name: customers
+      - name: customers_new
+      - name: dim_customers
+      - name: fct_orders
       - name: orders
-      - name: stores 
-      - name: products
       - name: payments
+      - name: products
+      - name: stg_jaffle_shop__customers
+      - name: stg_jaffle_shop__orders
+      - name: stg_stripe__payments
+      - name: stores
+      - name: supplies
